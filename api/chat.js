@@ -4,7 +4,7 @@ export default async function handler(req, res) {
   }
 
   const { prompt } = req.body;
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = (process.env.GEMINI_API_KEY || '').trim();
 
   if (!apiKey) {
     return res.status(500).json({ reply: 'Не добавлен ключ GEMINI_API_KEY' });
@@ -26,9 +26,15 @@ export default async function handler(req, res) {
     });
 
     const data = await response.json();
-    const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || 'Ошибка генерации ответа.';
+
+    if (!response.ok) {
+      return res.status(200).json({ reply: 'Ошибка Google API: ' + (data.error?.message || response.status) });
+    }
+
+    const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || 'Пустой ответ от модели.';
     res.status(200).json({ reply });
   } catch (error) {
-    res.status(500).json({ reply: 'Ошибка сервера.' });
+    res.status(500).json({ reply: 'Ошибка сервера: ' + error.message });
   }
 }
+
