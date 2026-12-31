@@ -12,7 +12,7 @@ export default async function handler(req, res) {
 
   try {
     const host = ['generativelanguage', 'googleapis', 'com'].join('.');
-    const url = `https://${host}/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+    const url = `https://${host}/v1beta/models/gemini-3.5-flash:generateContent?key=${apiKey}`;
 
     const response = await fetch(url, {
       method: 'POST',
