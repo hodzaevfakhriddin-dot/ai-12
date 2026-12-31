@@ -4,20 +4,21 @@
   "description": "AI 12 Application",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#1d63ed",
+  "background_color": "#0d1326",
+  "theme_color": "#132968",
   "icons": [
     {
-      "src": "/image_c294ede6%20(1)%20(1).jpg",
+      "src": "/icon-192.png",
       "sizes": "192x192",
-      "type": "image/jpeg",
+      "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/image_c294ede6%20(1).jpg",
+      "src": "/icon-512.png",
       "sizes": "512x512",
-      "type": "image/jpeg",
+      "type": "image/png",
       "purpose": "any"
     }
   ]
 }
+
